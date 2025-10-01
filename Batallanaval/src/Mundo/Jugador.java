@@ -165,31 +165,33 @@ public class Jugador {
      *         o "Repetido" si la celda ya fue disparada anteriormente
      */
     public String disparar(Tablero tableroOponente, Barco[] barcosOponente, Coordenada c) {
-        int f = c.getFila();
-        int col = c.getColumna();
-        int valor = tableroOponente.getCelda(f, col);
-        tirosrestantes--;
-        
-        if (valor == 3) {
-            tableroOponente.setCelda(f, col, 2); 
-           
-            for (Barco b : barcosOponente) {
-                if (b != null &&
-                    b.getPosicion().getFila() == f &&
-                    b.getPosicion().getColumna() == col) {
-                    b.setHundido(true);
-                }
+    int f = c.getFila();
+    int col = c.getColumna();
+    int valor = tableroOponente.getCelda(f, col);
+    tirosrestantes--;
+    
+    if (valor == 3) {
+        tableroOponente.setCelda(f, col, 2); 
+       
+        for (int i = 0; i < barcosOponente.length; i++) {
+            Barco b = barcosOponente[i];
+            if (b != null &&
+                b.getPosicion().getFila() == f &&
+                b.getPosicion().getColumna() == col) {
+                b.setHundido(true);
             }
-            aciertos++;
-            return "Hundido";
-        } else if (valor == 0) {
-            tableroOponente.setCelda(f, col, 1); 
-            fallos++;
-            return "Agua";
-        } else {
-            return "Repetido";
         }
+        
+        aciertos++;
+        return "Hundido";
+    } else if (valor == 0) {
+        tableroOponente.setCelda(f, col, 1); 
+        fallos++;
+        return "Agua";
+    } else {
+        return "Repetido";
     }
+}
     
     /**
      * Verifica si todos los barcos del jugador han sido hundidos.
@@ -203,17 +205,19 @@ public class Jugador {
      *         false en caso contrario
      */
     public boolean todosBarcosHundidos() {
-        int barcosTotales = 0;
-        int barcosHundidos = 0;
-        for (Barco b : barcos) {
-            if (b != null) {
-                barcosTotales++;
-                if (b.Hundido()) {
-                    barcosHundidos++;
-                }
+    int barcosTotales = 0;
+    int barcosHundidos = 0;
+    
+    for (int i = 0; i < barcos.length; i++) {
+        Barco b = barcos[i];
+        if (b != null) {
+            barcosTotales++;
+            if (b.Hundido()) {
+                barcosHundidos++;
             }
         }
-        
-        return barcosTotales > 0 && barcosTotales == barcosHundidos;
     }
+    
+    return barcosTotales > 0 && barcosTotales == barcosHundidos;
+}
 }
